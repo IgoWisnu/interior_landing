@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-serif: var(--font-playfair), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 
-@theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
 }
 
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #fdfbf7;      /* Warm white */
+    --foreground: #2c2520;      /* Deep brown/black */
+    --primary: #826a57;         /* Earthy taupe/brown */
+    --primary-foreground: #fdfbf7;
+    --accent: #d7c9b8;          /* Sand / soft tan */
+    --accent-foreground: #2c2520;
+    --muted: #eae3d9;           /* Light taupe */
+    --muted-foreground: #6e6459;
+    --card: #ffffff;
+    --border: #e2d8cd;
+  }
+
+  .dark {
+    --background: #1a1714;
+    --foreground: #f4eee6;
+    --primary: #a38973;
+    --primary-foreground: #1a1714;
+    --accent: #4a3e35;
+    --accent-foreground: #f4eee6;
+    --muted: #2f2822;
+    --muted-foreground: #a69e96;
+    --card: #201d19;
+    --border: #383029;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  body {
+    @apply bg-background text-foreground tracking-wide;
+  }
+}
+
+/* Base custom styles for animations and specific structures */
+.glass-card {
+  @apply bg-card/70 backdrop-blur-md border border-border shadow-sm rounded-2xl;
 }
